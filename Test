@@ -42,16 +42,16 @@ local Lib = {
 }
 
 Lib.Theme = {
-        Bg = Color3.fromRGB(15, 18, 28), Surface = Color3.fromRGB(22, 26, 39), Card = Color3.fromRGB(25, 31, 47),
-        Field = Color3.fromRGB(36, 43, 61), FieldHover = Color3.fromRGB(49, 58, 80), Stroke = Color3.fromRGB(78, 90, 116),
+        Bg = Color3.fromRGB(12, 18, 36), Surface = Color3.fromRGB(21, 29, 54), Card = Color3.fromRGB(30, 39, 70),
+        Field = Color3.fromRGB(40, 50, 82), FieldHover = Color3.fromRGB(57, 70, 112), Stroke = Color3.fromRGB(89, 109, 159),
         Accent = Color3.fromRGB(174, 198, 253), OnAccent = Color3.fromRGB(6, 20, 54),
         Text = Color3.fromRGB(240, 242, 249), SubText = Color3.fromRGB(195, 204, 223), Dim = Color3.fromRGB(155, 167, 191),
         Good = Color3.fromRGB(92, 184, 128), Bad = Color3.fromRGB(224, 96, 104), Warn = Color3.fromRGB(222, 174, 86),
 }
 
 Lib.Themes = {
-        Dark = { Bg = Color3.fromRGB(15, 18, 28), Surface = Color3.fromRGB(22, 26, 39), Card = Color3.fromRGB(25, 31, 47), Field = Color3.fromRGB(36, 43, 61),
-                FieldHover = Color3.fromRGB(49, 58, 80), Stroke = Color3.fromRGB(78, 90, 116), Text = Color3.fromRGB(240, 242, 249), SubText = Color3.fromRGB(195, 204, 223), Dim = Color3.fromRGB(155, 167, 191) },
+        Dark = { Bg = Color3.fromRGB(12, 18, 36), Surface = Color3.fromRGB(21, 29, 54), Card = Color3.fromRGB(30, 39, 70), Field = Color3.fromRGB(40, 50, 82),
+                FieldHover = Color3.fromRGB(57, 70, 112), Stroke = Color3.fromRGB(89, 109, 159), Text = Color3.fromRGB(240, 242, 249), SubText = Color3.fromRGB(195, 204, 223), Dim = Color3.fromRGB(155, 167, 191) },
         Midnight = { Bg = Color3.fromRGB(9, 11, 20), Surface = Color3.fromRGB(13, 16, 28), Card = Color3.fromRGB(16, 20, 34), Field = Color3.fromRGB(24, 29, 48),
                 FieldHover = Color3.fromRGB(32, 38, 62), Stroke = Color3.fromRGB(36, 43, 68), Text = Color3.fromRGB(224, 230, 245), SubText = Color3.fromRGB(135, 146, 175), Dim = Color3.fromRGB(86, 96, 125) },
         Graphite = { Bg = Color3.fromRGB(24, 24, 26), Surface = Color3.fromRGB(30, 30, 33), Card = Color3.fromRGB(35, 35, 38), Field = Color3.fromRGB(45, 45, 49),
@@ -62,32 +62,6 @@ Lib.Themes = {
                 FieldHover = Color3.fromRGB(35, 49, 40), Stroke = Color3.fromRGB(40, 56, 46), Text = Color3.fromRGB(222, 236, 227), SubText = Color3.fromRGB(135, 160, 144), Dim = Color3.fromRGB(88, 109, 96) },
         Light = { Bg = Color3.fromRGB(244, 245, 248), Surface = Color3.fromRGB(236, 238, 243), Card = Color3.fromRGB(255, 255, 255), Field = Color3.fromRGB(230, 233, 240),
                 FieldHover = Color3.fromRGB(218, 222, 232), Stroke = Color3.fromRGB(206, 211, 223), Text = Color3.fromRGB(28, 31, 40), SubText = Color3.fromRGB(88, 94, 110), Dim = Color3.fromRGB(140, 146, 162) },
-}
-
--- Aether Blue visual identity (based on the supplied three-bar logo).
--- This is the default palette; alternate themes remain available.
-Lib.Theme = {
-    Bg = Color3.fromRGB(8, 19, 49),
-    Surface = Color3.fromRGB(19, 39, 83),
-    Card = Color3.fromRGB(29, 55, 111),
-    Field = Color3.fromRGB(48, 76, 139),
-    FieldHover = Color3.fromRGB(67, 105, 190),
-    Stroke = Color3.fromRGB(112, 151, 231),
-    Accent = Color3.fromRGB(49, 83, 255),
-    OnAccent = Color3.fromRGB(255, 255, 255),
-    Text = Color3.fromRGB(244, 248, 255),
-    SubText = Color3.fromRGB(202, 217, 247),
-    Dim = Color3.fromRGB(153, 177, 224),
-    Good = Color3.fromRGB(91, 220, 170),
-    Bad = Color3.fromRGB(255, 105, 126),
-    Warn = Color3.fromRGB(255, 197, 92),
-}
-Lib.Themes["Aether Blue"] = {
-    Bg = Color3.fromRGB(8, 19, 49), Surface = Color3.fromRGB(19, 39, 83),
-    Card = Color3.fromRGB(29, 55, 111), Field = Color3.fromRGB(48, 76, 139),
-    FieldHover = Color3.fromRGB(67, 105, 190), Stroke = Color3.fromRGB(112, 151, 231),
-    Text = Color3.fromRGB(244, 248, 255), SubText = Color3.fromRGB(202, 217, 247),
-    Dim = Color3.fromRGB(153, 177, 224),
 }
 
 local function Merge(d, g)
@@ -196,7 +170,7 @@ function Lib:SetAccent(color)
         if w and w._RestyleDock then w:_RestyleDock() end
 end
 
-Lib.Glass, Lib.GlassT = {}, 0.06
+Lib.Glass, Lib.GlassT = {}, 0.10
 
 -- Animated material has a local transparency floor, not a change to the saved opacity.
 local function GlassAlpha(lib, inst, mult)
@@ -204,8 +178,8 @@ local function GlassAlpha(lib, inst, mult)
         local w = lib.MainWindow
         if w and w._frameSequence and w._frameSequence.Material and inst ~= w.Main
                 and inst.Parent and inst:IsDescendantOf(w.Main) then
-                local floor = (inst == w.Side or inst == w.SideFill) and 0.50
-                        or (inst.Name:sub(1, 9) == "Groupbox_" and 0.58 or 0.26)
+                local floor = (inst == w.Side or inst == w.SideFill) and 0.24
+                        or (inst.Name:sub(1, 9) == "Groupbox_" and 0.36 or 0.18)
                 alpha = math.max(alpha, floor)
         end
         return alpha
@@ -952,15 +926,15 @@ Lib.Elements, Lib.Window, Lib.Tab, Lib.SubTab, Lib.Groupbox = Elements, Window, 
 
 local function SideButton(parent, icon, text, order, compact)
         local b = {}
-        b.Button = New("TextButton", { Text = "", Size = UDim2.new(1, 0, 0, H(32)), LayoutOrder = order, Parent = parent })
+        b.Button = New("TextButton", { Text = "", Size = UDim2.new(1, 0, 0, H(compact and 39 or 42)), LayoutOrder = order, Parent = parent })
         b.Fill = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Theme = { BackgroundColor3 = "Field" }, Parent = b.Button })
-        Corner(b.Fill, 5)
+        Corner(b.Fill, 11)
         b.Bar = New("Frame", { Size = UDim2.fromOffset(2, 14), AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 0, 0.5, 0), BackgroundTransparency = 1,
                 Theme = { BackgroundColor3 = "Accent" }, Parent = b.Button })
         Corner(b.Bar, 1)
-        b.Icon = Lib.Icon(icon, 16, "SubText", { AnchorPoint = Vector2.new(0.5, 0.5), Position = compact and UDim2.fromScale(0.5, 0.5) or UDim2.new(0, 22, 0.5, 0), ZIndex = 2, Parent = b.Button })
+        b.Icon = Lib.Icon(icon, 18, "SubText", { AnchorPoint = Vector2.new(0.5, 0.5), Position = compact and UDim2.fromScale(0.5, 0.5) or UDim2.new(0, 22, 0.5, 0), ZIndex = 2, Parent = b.Button })
         if not compact then
-                b.Label = New("TextLabel", { Text = text, TextSize = 13, Size = UDim2.new(1, -44, 1, 0), Position = UDim2.fromOffset(40, 0), TextXAlignment = LEFT, ZIndex = 2,
+                b.Label = New("TextLabel", { Text = text, TextSize = 14, Size = UDim2.new(1, -46, 1, 0), Position = UDim2.fromOffset(40, 0), TextXAlignment = LEFT, ZIndex = 2,
                         TextTruncate = Enum.TextTruncate.AtEnd, Theme = { TextColor3 = "SubText" }, Parent = b.Button })
         end
         b.Active = false
@@ -1035,7 +1009,7 @@ end
 
 function Lib:CreateWindow(cfg)
         cfg = Merge({ Title = "Aether", Subtitle = "", Icon = "layout-grid", Size = nil, ToggleKey = Enum.KeyCode.RightShift,
-                Folder = nil, Accent = nil, SearchPlaceholder = "Search settings...", MinSize = Vector2.new(400, 280), Sidebar = "full" }, cfg)
+                Folder = nil, Accent = nil, SearchPlaceholder = "Search anything...", MinSize = Vector2.new(400, 280), Sidebar = "auto" }, cfg)
         self.Name = cfg.Title
         self.ConfigFolder = cfg.Folder or cfg.Title
         if cfg.ToggleKey then self.ToggleKey = cfg.ToggleKey end
@@ -1050,9 +1024,11 @@ function Lib:CreateWindow(cfg)
         local vp, s = GetViewport(), self.Scale
         local W, Hh = math.min(win.BaseW, (vp.X - 16) / s), math.min(win.BaseH, (vp.Y - 16) / s)
         win.W, win.H = W, Hh
-        local compact = cfg.Sidebar ~= "full"
-        local SW = compact and 54 or 156
-        win.SW, win.Compact = SW, compact
+        local compact = cfg.Sidebar ~= "full" and
+                (cfg.Sidebar ~= "auto" or W < 700 or (self.Touch and W < 820))
+        local SW = compact and 60 or (W < 900 and 170 or 194)
+        local HH = W < 540 and 58 or 68
+        win.SW, win.Compact, win.HeaderHeight = SW, compact, HH
         win.OneCol = (W - SW - 24) * s < 440
         local main = Sink(New("Frame", { Name = "Window", Size = UDim2.fromOffset(W, Hh), Position = UDim2.fromOffset((vp.X - W * s) / 2, (vp.Y - Hh * s) / 2),
                 Theme = { BackgroundColor3 = "Bg" }, Parent = self.Gui }))
@@ -1066,8 +1042,10 @@ function Lib:CreateWindow(cfg)
         win.SideFill = New("Frame", { Size = UDim2.new(0, 10, 1, 0), Position = UDim2.new(1, -10, 0, 0), Theme = { BackgroundColor3 = "Surface" }, Parent = side })
         self:_Glass(side, 1)
         self:_Glass(win.SideFill, 1)
-        New("Frame", { Size = UDim2.new(0, 1, 1, 0), Position = UDim2.fromOffset(SW, 0), Theme = { BackgroundColor3 = "Stroke" }, Parent = main })
-        local brand = New("Frame", { Size = UDim2.new(1, 0, 0, 52), BackgroundTransparency = 1, Parent = side })
+        New("Frame", { Name = "RailDivider", Size = UDim2.new(0, 1, 1, -HH), Position = UDim2.fromOffset(SW, HH),
+                BackgroundTransparency = 0.55, Theme = { BackgroundColor3 = "Stroke" }, Parent = main })
+        local brand = New("Frame", { Name = "Brand", Size = UDim2.new(1, 0, 0, HH), BackgroundTransparency = 1, Parent = side })
+        win.Brand = brand
         local dragOpts = { Check = function() return not win.Locked end, OnMove = function() win.Dragged = true end, OnEnd = function() win:Clamp() end }
         self:MakeDraggable(brand, main, dragOpts)
         win.Logo = Lib.Icon(cfg.Icon, 20, "Accent", { AnchorPoint = Vector2.new(0.5, 0.5), Position = win.Compact and UDim2.fromScale(0.5, 0.5) or UDim2.new(0, 24, 0.5, 0), Parent = brand }, tostring(cfg.Title):sub(1, 1):upper())
@@ -1076,9 +1054,9 @@ function Lib:CreateWindow(cfg)
                         TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd, Parent = brand })
         end
         if win.Compact then Lib:AddTooltip(brand, cfg.Title) end
-        win.TabList = New("Frame", { Position = UDim2.fromOffset(8, 56), Size = UDim2.new(1, -16, 1, -64), BackgroundTransparency = 1, Parent = side })
-        List(win.TabList, 3)
-        win.Bottom = New("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 8, 1, -8), Size = UDim2.new(1, -16, 0, 0), AutomaticSize = Y, BackgroundTransparency = 1, ZIndex = 2, Parent = side })
+        win.TabList = New("Frame", { Position = UDim2.fromOffset(10, HH + 12), Size = UDim2.new(1, -20, 1, -(HH + 24)), BackgroundTransparency = 1, Parent = side })
+        List(win.TabList, 6)
+        win.Bottom = New("Frame", { AnchorPoint = Vector2.new(0, 1), Position = UDim2.new(0, 10, 1, -12), Size = UDim2.new(1, -20, 0, 0), AutomaticSize = Y, BackgroundTransparency = 1, ZIndex = 2, Parent = side })
         List(win.Bottom, 6, Enum.FillDirection.Vertical, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Bottom)
         local me = New("TextButton", { Name = "Profile", Text = "", Size = UDim2.new(1, 0, 0, H(36)), LayoutOrder = 99, Parent = win.Bottom })
         New("Frame", { Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, -4), BackgroundTransparency = 0.4, Theme = { BackgroundColor3 = "Stroke" }, Parent = me })
@@ -1101,7 +1079,7 @@ function Lib:CreateWindow(cfg)
         me.MouseEnter:Connect(function() if win.ActiveTab ~= win.ProfileTab then Tween(win.MeFill, { BackgroundTransparency = 0.6 }, 0.08) end end)
         me.MouseLeave:Connect(function() if win.ActiveTab ~= win.ProfileTab then Tween(win.MeFill, { BackgroundTransparency = 1 }, 0.1) end end)
         me.Activated:Connect(function() win:OpenProfile() end)
-        local header = New("Frame", { Name = "Header", Position = UDim2.fromOffset(SW + 1, 0), Size = UDim2.new(1, -(SW + 1), 0, 46), BackgroundTransparency = 1, Parent = main })
+        local header = New("Frame", { Name = "Header", Position = UDim2.fromOffset(SW + 1, 0), Size = UDim2.new(1, -(SW + 1), 0, HH), BackgroundTransparency = 1, Parent = main })
         local lastTap = 0
         self:MakeDraggable(header, main, Merge(dragOpts, { OnTap = function()
                 if os.clock() - lastTap < 0.35 then lastTap = 0 win:ToggleMinimize() else lastTap = os.clock() end
@@ -1110,19 +1088,20 @@ function Lib:CreateWindow(cfg)
                 TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd, Parent = header })
         win.SubLabel = New("TextLabel", { Text = "", TextSize = 11, Size = UDim2.new(0.5, -10, 0, 13), Position = UDim2.fromOffset(14, 25),
                 TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd, Theme = { TextColor3 = "Dim" }, Parent = header })
-        local closeB = IconButton(header, "x", "×", H(26), "Close", "Bad")
-        closeB.Button.AnchorPoint, closeB.Button.Position = Vector2.new(1, 0.5), UDim2.new(1, -12, 0, 23)
+        local closeB = Lib:_SignatureWindowControl(header, "x", "×", H(30), "Close", Color3.fromRGB(208,78,99))
+        closeB.Button.AnchorPoint, closeB.Button.Position = Vector2.new(1, 0.5), UDim2.new(1, -14, 0, HH/2)
+        win.CloseBtn = closeB
         closeB.Button.Activated:Connect(function() Lib:SetVisible(false) end)
-        local minB = Lib:_IslandMinButton(header, H(26), function() return win.Minimized and "Restore" or "Minimize" end)
-        minB.Button.AnchorPoint, minB.Button.Position = Vector2.new(1, 0.5), UDim2.new(1, -(12 + H(26) + 6), 0, 23)
+        local minB = Lib:_IslandMinButton(header, H(30), function() return win.Minimized and "Restore" or "Minimize" end)
+        minB.Button.AnchorPoint, minB.Button.Position = Vector2.new(1, 0.5), UDim2.new(1, -(14 + H(30) + 8), 0, HH/2)
         minB.Button.Activated:Connect(function() win:ToggleMinimize() end)
         win.MinBtn, win.MinIcon = minB, minB.Icon
         local sw = Clamp((W - SW) * 0.38, 100, 220)
-        local search = New("Frame", { Size = UDim2.fromOffset(sw, H(26)), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -(12 + (H(26) + 6) * 2), 0, 23),
+        local search = New("Frame", { Name = "WindowSearch", Size = UDim2.fromOffset(sw, H(34)), AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -(14 + (H(30) + 8) * 2), 0, HH/2),
                 BackgroundTransparency = 0, Theme = { BackgroundColor3 = "Field" }, Parent = header })
         Lib:_Glass(search, 0.7)
-        Corner(search, 5)
-        local searchStroke = Stroke(search, "Stroke", 1, 0.4)
+        Corner(search, 12)
+        local searchStroke = Stroke(search, "Stroke", 1, 0.52)
         Lib.Icon("search", 13, "Dim", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.5, 0), Parent = search }, "?")
         win.SearchBox = New("TextBox", { Text = "", PlaceholderText = cfg.SearchPlaceholder, PlaceholderColor3 = Lib.Theme.Dim, TextSize = 12, Size = UDim2.new(1, -48, 1, 0),
                 Position = UDim2.fromOffset(28, 0), TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd, Parent = search })
@@ -1132,8 +1111,8 @@ function Lib:CreateWindow(cfg)
         win.SearchBox.Focused:Connect(function() Tween(searchStroke, { Color = Lib.Theme.Accent, Transparency = 0.2 }, 0.1) end)
         win.SearchBox.FocusLost:Connect(function() Tween(searchStroke, { Color = Lib.Theme.Stroke, Transparency = 0.4 }, 0.1) end)
         win:_BuildSearch(search, clear)
-        win.SubBar = New("Frame", { Name = "SubBar", Position = UDim2.fromOffset(SW + 14, 46), Size = UDim2.new(1, -(SW + 28), 0, 30), BackgroundTransparency = 1, Visible = false, Parent = main })
-        win.Pages = New("Frame", { Name = "Pages", Position = UDim2.fromOffset(SW + 12, 52), Size = UDim2.new(1, -(SW + 20), 1, -60), BackgroundTransparency = 1, ClipsDescendants = true, Parent = main })
+        win.SubBar = New("Frame", { Name = "SubBar", Position = UDim2.fromOffset(SW + 16, HH + 8), Size = UDim2.new(1, -(SW + 32), 0, H(34)), BackgroundTransparency = 1, Visible = false, Parent = main })
+        win.Pages = New("Frame", { Name = "Pages", Position = UDim2.fromOffset(SW + 16, HH + 12), Size = UDim2.new(1, -(SW + 29), 1, -(HH + 24)), BackgroundTransparency = 1, ClipsDescendants = true, Parent = main })
         win.Pages:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() win:_Relayout() end)
         local grip = New("TextButton", { Text = "", Size = UDim2.fromOffset(H(20), H(20)), AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromScale(1, 1), ZIndex = 10, Parent = main })
         Lib.Icon("move-diagonal-2", 10, "Dim", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 1, 0.5, 1), ZIndex = 11, Parent = grip }, "")
@@ -1232,8 +1211,14 @@ function Window:_Relayout()
         for _, t in ipairs(self.Tabs) do for _, s in ipairs(t.Subs) do s:_SetColumns(one) end end
 end
 
-function Window:SetTitle(t) self.Cfg.Title = t if self.BrandLabel then self.BrandLabel.Text = t end Lib.Name = t self:_UpdateSub() end
-function Window:SetSubtitle(t) self.Cfg.Subtitle = t self:_UpdateSub() end
+function Window:SetTitle(t) self.Cfg.Title = t if self.BrandLabel then self.BrandLabel.Text = t end Lib.Name = t self:_UpdateSub()
+        if self._signatureDashboardTitle then self._signatureDashboardTitle.Text=t end
+end
+function Window:SetSubtitle(t) self.Cfg.Subtitle = t self:_UpdateSub() if self._signatureHeaderLayout then self._signatureHeaderLayout() end
+        if self._signatureDashboardSubtitle then
+            self._signatureDashboardSubtitle.Text=(t~="" and t or "Appearance & quick actions")
+        end
+end
 
 function Window:_UpdateSub()
         local tab = self.ActiveTab
@@ -1286,9 +1271,12 @@ function Window:AddTab(name, icon, hidden)
         tab.Scroll = New("ScrollingFrame", { Name = "Page_" .. name, Size = UDim2.fromScale(1, 1), AutomaticCanvasSize = Y, Visible = false, Parent = self.Pages })
         Pad(tab.Scroll, 0, 0, 8, 12)
         tab.Stack = New("Frame", { Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Y, BackgroundTransparency = 1, Parent = tab.Scroll })
-        List(tab.Stack, 8)
-        tab.PillHolder = New("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false, Parent = self.SubBar })
-        List(tab.PillHolder, 18, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top)
+        List(tab.Stack, 12)
+        tab.PillHolder = New("ScrollingFrame", { Name="SubNavigation", Size = UDim2.fromScale(1, 1),
+                BackgroundTransparency = 1, Visible = false, AutomaticCanvasSize=X,
+                ScrollingDirection=Enum.ScrollingDirection.X, ScrollBarThickness=0,
+                ElasticBehavior=Enum.ElasticBehavior.Never, ClipsDescendants=true, Parent = self.SubBar })
+        List(tab.PillHolder, 8, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top)
         table.insert(self.Tabs, tab)
         if not self.ActiveTab and not hidden then self:SelectTab(tab) end
         return tab
@@ -1297,10 +1285,11 @@ end
 function Window:_UpdateSubBar()
         local tab = self.ActiveTab
         local multi = tab ~= nil and #tab.Subs > 1
-        local top = multi and 82 or 52
+        local hh = self.HeaderHeight or 68
+        local top = multi and (hh + H(34) + 19) or (hh + 12)
         self.SubBar.Visible = multi and not self.Minimized
-        self.Pages.Position = UDim2.fromOffset(self.SW + 12, top)
-        self.Pages.Size = UDim2.new(1, -(self.SW + 20), 1, -(top + 8))
+        self.Pages.Position = UDim2.fromOffset(self.SW + 16, top)
+        self.Pages.Size = UDim2.new(1, -(self.SW + 29), 1, -(top + 12))
         for _, t in ipairs(self.Tabs) do t.PillHolder.Visible = (t == tab) end
 end
 
@@ -1425,10 +1414,10 @@ function Tab:AddSubTab(name, icon)
         local sub = setmetatable({ Tab = self, Name = name, Groupboxes = {} }, SubTab)
         sub.Frame = New("Frame", { Name = "Sub_" .. name, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Y, BackgroundTransparency = 1, LayoutOrder = #self.Subs + 1,
                 Visible = false, Parent = self.Stack })
-        sub.Layout = List(sub.Frame, 8, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top)
+        sub.Layout = List(sub.Frame, 12, Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Left, Enum.VerticalAlignment.Top)
         local function Col(order)
-                local c = New("Frame", { Size = UDim2.new(0.5, -4, 0, 0), AutomaticSize = Y, BackgroundTransparency = 1, LayoutOrder = order, Parent = sub.Frame })
-                List(c, 8)
+                local c = New("Frame", { Size = UDim2.new(0.5, -6, 0, 0), AutomaticSize = Y, BackgroundTransparency = 1, LayoutOrder = order, Parent = sub.Frame })
+                List(c, 12)
                 return c
         end
         sub.Left, sub.Right = Col(1), Col(2)
@@ -1450,7 +1439,7 @@ function SubTab:_SetColumns(one)
                 self.Left.Size, self.Right.Size = UDim2.new(1, 0, 0, 0), UDim2.new(1, 0, 0, 0)
         else
                 self.Layout.FillDirection = Enum.FillDirection.Horizontal
-                self.Left.Size, self.Right.Size = UDim2.new(0.5, -4, 0, 0), UDim2.new(0.5, -4, 0, 0)
+                self.Left.Size, self.Right.Size = UDim2.new(0.5, -6, 0, 0), UDim2.new(0.5, -6, 0, 0)
         end
 end
 
@@ -1496,18 +1485,18 @@ function SubTab:AddGroupbox(name, side, opts)
                 Theme = { BackgroundColor3 = "Card" }, Parent = column })
         Lib:_Glass(frame, 1)
         Corner(frame, 12) Stroke(frame, "Stroke", 1, 0.36)
-        local head = New("TextButton", { Name = "Head", Text = "", Size = UDim2.new(1, 0, 0, 30), Parent = frame })
+        local head = New("TextButton", { Name = "Head", Text = "", Size = UDim2.new(1, 0, 0, 36), Parent = frame })
         local tx = 12
         if opts.Icon then
                 Lib.Icon(opts.Icon, 13, "SubText", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 12, 0.5, 0), Parent = head })
                 tx = 32
         end
-        box.TitleLabel = New("TextLabel", { Text = name, Font = Lib.FontBold, TextSize = 12, Size = UDim2.new(1, -(tx + 30), 1, 0), Position = UDim2.fromOffset(tx, 0),
+        box.TitleLabel = New("TextLabel", { Text = name, Font = Lib.FontBold, TextSize = 14, Size = UDim2.new(1, -(tx + 30), 1, 0), Position = UDim2.fromOffset(tx, 0),
                 TextXAlignment = LEFT, Parent = head })
-        New("Frame", { Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, 30), BackgroundTransparency = 0.3, Theme = { BackgroundColor3 = "Stroke" }, Parent = frame })
-        local container = New("Frame", { Name = "Container", Size = UDim2.new(1, 0, 0, 0), Position = UDim2.fromOffset(0, 31), AutomaticSize = Y, BackgroundTransparency = 1, Parent = frame })
-        Pad(container, 12, 9, 12, 12)
-        List(container, 8)
+        New("Frame", { Size = UDim2.new(1, 0, 0, 1), Position = UDim2.fromOffset(0, 36), BackgroundTransparency = 0.50, Theme = { BackgroundColor3 = "Stroke" }, Parent = frame })
+        local container = New("Frame", { Name = "Container", Size = UDim2.new(1, 0, 0, 0), Position = UDim2.fromOffset(0, 37), AutomaticSize = Y, BackgroundTransparency = 1, Parent = frame })
+        Pad(container, 14, 11, 14, 14)
+        List(container, 10)
         box.Frame, box.Container = frame, container
         local arrow
         if opts.Collapsible then
@@ -2959,7 +2948,11 @@ do
                 local hold = GetHolder()
                 local wrapper = New("Frame", { Size = UDim2.new(1, 0, 0, 44), BackgroundTransparency = 1, ClipsDescendants = true, Parent = hold })
                 local card = New("Frame", { Size = UDim2.fromScale(1, 1), Position = UDim2.fromOffset(300, 0), Theme = { BackgroundColor3 = "Bg" }, Parent = wrapper })
-                Corner(card, 6) Stroke(card)
+                Corner(card, 14)
+                local border=Stroke(card,"Accent",1,0.52)
+                New("UIGradient",{Rotation=60,Transparency=NumberSequence.new(0.04,0.46),Parent=border})
+                New("UIGradient",{Rotation=105,Color=ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(192,210,255)),Parent=card})
+                card.BackgroundTransparency=0.12
                 local content = New("Frame", { Size = UDim2.new(1, -30, 0, 0), Position = UDim2.fromOffset(16, 9), AutomaticSize = Y, BackgroundTransparency = 1, Parent = card })
                 List(content, 2)
                 if info.Title then New("TextLabel", { Text = info.Title, Font = Lib.FontBold, TextSize = 13, Size = UDim2.new(1, 0, 0, 14), TextXAlignment = LEFT, LayoutOrder = 1, Parent = content }) end
@@ -7317,7 +7310,7 @@ function Lib:BuildSettingsTab(window)
                 Lib.UserScaled, window.UserSized = false, false
                 window:AutoFit(true)
         end })
-        look:AddSlider("WinOpacity", { Text = "UI transparency", Min = 0, Max = 60, Default = 6, Suffix = "%", Callback = function(v) window:SetTransparency(v / 100) end })
+        look:AddSlider("WinOpacity", { Text = "UI transparency", Min = 0, Max = 60, Default = 10, Suffix = "%", Callback = function(v) window:SetTransparency(v / 100) end })
         look:AddToggle("LockWindow", { Text = "Lock window position", Default = false, Callback = function(v) window:SetLocked(v) end })
         look:AddSlider("PtrOffset", { Text = "Cursor offset (Y)", Min = -80, Max = 80, Default = 0, Suffix = "px", IgnoreConfig = true,
                 Tooltip = "Only if clicks land away from your cursor. It auto-calibrates, this is a manual override.",
@@ -8221,14 +8214,16 @@ end
 function Window:_AddFullscreenButton()
         if self.FsBtn then return end
         local header = self.TitleLabel.Parent
-        local sz = H(26)
-        local api = IconButton(header, "maximize", "[]", sz, function() return self.Fullscreen and "Exit fullscreen" or "Fullscreen" end, "Accent")
+        local sz, hh = H(30), self.HeaderHeight or 68
+        local api = Lib:_SignatureWindowControl(header, "maximize", "[]", sz,
+                function() return self.Fullscreen and "Exit fullscreen" or "Fullscreen" end, Color3.fromRGB(55,78,128))
         api.Button.AnchorPoint = Vector2.new(1, 0.5)
-        api.Button.Position = UDim2.new(1, -(12 + (sz + 6) * 2), 0, 23)
+        api.Button.Position = UDim2.new(1, -(14 + sz + 8), 0, hh/2)
+        if self.MinBtn then self.MinBtn.Button.Position = UDim2.new(1, -(14 + (sz+8)*2), 0, hh/2) end
         api.Button.Activated:Connect(function() self:ToggleFullscreen() end)
         self.FsBtn = api
         local sf = self.SearchBox and self.SearchBox.Parent
-        if sf then sf.Position = UDim2.new(1, -(12 + (sz + 6) * 3), 0, 23) end
+        if sf then sf.Position = UDim2.new(1, -(14 + (sz + 8) * 3), 0, hh/2) end
 end
 
 P.ApplyScale = Lib._ApplyScale
@@ -8562,15 +8557,15 @@ function Window:_BuildTabScroll()
         local scroll = New("ScrollingFrame", { Name = "TabList", Position = old.Position, Size = old.Size, AutomaticCanvasSize = Y,
                 ScrollBarThickness = 2, ScrollBarImageTransparency = 0.25, ElasticBehavior = Enum.ElasticBehavior.Never, Parent = self.Side })
         Lib:Themed(scroll, "ScrollBarImageColor3", "Dim")
-        List(scroll, 3)
-        Pad(scroll, 0, 0, 4, 0)
+        List(scroll, 6)
+        Pad(scroll, 0, 0, 0, 0)
         old:Destroy()
         self.TabList = scroll
         -- the list stops above the profile / panel buttons instead of running underneath them
         local function Resize()
                 if not (scroll.Parent and self.Bottom.Parent) then return end
                 local bh = self.Bottom.AbsoluteSize.Y / math.max(Lib.Scale, 0.01)
-                scroll.Size = UDim2.new(1, -16, 1, -(56 + bh + 8))
+                scroll.Size = UDim2.new(1, -20, 1, -(scroll.Position.Y.Offset + bh + 18))
         end
         self.Bottom:GetPropertyChangedSignal("AbsoluteSize"):Connect(Resize)
         Resize()
@@ -13750,13 +13745,13 @@ function Lib:_Metrics()
         local scale, w, h
         if self.Touch then
                 scale = Clamp(math.min(vp.X / 820, vp.Y / 470), 0.65, 1)
-                w = Clamp(vp.X * 0.82 / scale, 440, 780)
-                h = Clamp(vp.Y * 0.86 / scale, 270, 500)
+                w = Clamp(vp.X * 0.90 / scale, 400, 1020)
+                h = Clamp(vp.Y * 0.87 / scale, 270, 640)
         else
                 -- 1920x1080 = 1.0x. Smaller screens shrink down to 0.8x, big ones grow up to 1.4x.
                 scale = Clamp(math.min(vp.X / 1920, vp.Y / 1080), 0.8, 1.4)
-                w = Clamp(vp.X * 0.42 / scale, 560, 800)
-                h = Clamp(vp.Y * 0.60 / scale, 380, 540)
+                w = Clamp(vp.X * 0.76 / scale, 640, 1460)
+                h = Clamp(vp.Y * 0.70 / scale, 390, 780)
         end
         return scale, w, h
 end
@@ -20359,7 +20354,7 @@ function Window:SelectTab(tab)
     P.SelectTab(self, tab)
     pcall(function()
         for _, t in ipairs(self.Tabs) do
-            if t.Rail and t.Rail.Icon then Tint(t.Rail.Icon, t == self.ActiveTab and Lib.Theme.Accent or Lib.Theme.SubText, 0.12) end
+            if t.Rail and t.Rail.Icon then Tint(t.Rail.Icon, t == self.ActiveTab and WHITE or Lib.Theme.SubText, 0.12) end
         end
     end)
 end
@@ -21572,6 +21567,11 @@ function Lib:_P70Rail(rail)
     if not rail or rail._p70 then return end
     rail._p70 = true
     local bar = rail.Bar
+    local glow = New("UIStroke", { Name="SelectionRim", ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
+        Thickness=1.2, Transparency=1, Theme={Color="Accent"}, Parent=rail.Fill })
+    New("UIGradient",{Rotation=8, Color=ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(153,182,255)),Parent=rail.Fill})
+    local fc = rail.Fill:FindFirstChildOfClass("UICorner")
+    if fc then fc.CornerRadius=UDim.new(0,11) end
     bar.AnchorPoint = Vector2.new(0, 0.5)
     bar.Position = UDim2.new(0, 0, 0.5, 0)
     bar.BackgroundTransparency = 0
@@ -21580,10 +21580,12 @@ function Lib:_P70Rail(rail)
     if cr then cr.CornerRadius = UDim.new(0, 2) end
     rail.Style = function(self2, active)
         self2.Active = active
-        Tween(self2.Fill, { BackgroundTransparency = active and 0.82 or 1, BackgroundColor3 = active and Lib.Theme.Accent or Lib.Theme.Field }, 0.16)
-        Tween(self2.Bar, { Size = UDim2.fromOffset(4, active and 18 or 0) }, 0.16, Enum.EasingStyle.Quint)
-        Tint(self2.Icon, active and Lib.Theme.Text or Lib.Theme.SubText)
-        if self2.Label then Tween(self2.Label, { TextColor3 = active and Lib.Theme.Text or Lib.Theme.SubText }, 0.14) end
+        local ink = Lib.Theme.Accent:Lerp(Color3.fromRGB(27,39,95),0.46)
+        Tween(self2.Fill, { BackgroundTransparency = active and 0.05 or 1, BackgroundColor3 = active and ink or Lib.Theme.Field }, 0.18)
+        Tween(glow,{Transparency=active and 0.20 or 1},0.18)
+        Tween(self2.Bar, { Size = UDim2.fromOffset(3, active and 23 or 0) }, 0.18, Enum.EasingStyle.Quint)
+        Tint(self2.Icon, active and WHITE or Lib.Theme.SubText)
+        if self2.Label then Tween(self2.Label, { TextColor3 = active and WHITE or Lib.Theme.SubText }, 0.14) end
     end
     rail.Button.MouseEnter:Connect(function()
         if not rail.Active then Tween(rail.Bar, { Size = UDim2.fromOffset(4, 10) }, 0.1) end
@@ -21591,6 +21593,7 @@ function Lib:_P70Rail(rail)
     rail.Button.MouseLeave:Connect(function()
         if not rail.Active then Tween(rail.Bar, { Size = UDim2.fromOffset(4, 0) }, 0.1) end
     end)
+    rail:Style(rail.Active)
 end
 
 P.AddTab = Window.AddTab
@@ -21605,7 +21608,7 @@ P.CreateWindow = Lib.CreateWindow
 function Lib:CreateWindow(cfg)
     local win = P.CreateWindow(self, cfg)
     pcall(function()
-        New("Frame", { Name = "HeaderLine", Size = UDim2.new(1, -(win.SW + 1), 0, 1), Position = UDim2.fromOffset(win.SW + 1, 45),
+        New("Frame", { Name = "HeaderLine", Size = UDim2.new(1, -20, 0, 1), Position = UDim2.fromOffset(10, (win.HeaderHeight or 68)-1),
             BackgroundTransparency = 0.55, Theme = { BackgroundColor3 = "Stroke" }, Parent = win.Main })
     end)
     return win
@@ -24031,7 +24034,12 @@ function Lib:_P75Paint(sub)
     local w = active and 1 or (sub._hov75 and HOVER_W or 0)
     local h = sub._down75 and DOWN_H or BAR_H
     Tween(bar, { Size = UDim2.new(w, 0, 0, h) }, 0.2, Enum.EasingStyle.Quint)
-    Tween(pill, { TextColor3 = (active or sub._hov75) and Lib.Theme.Text or Lib.Theme.SubText }, 0.12)
+    Tween(pill, { TextColor3 = (active or sub._hov75) and Lib.Theme.Text or Lib.Theme.SubText,
+        BackgroundColor3 = active and Lib.Theme.Accent:Lerp(Lib.Theme.Surface, 0.66) or Lib.Theme.Field,
+        BackgroundTransparency = active and 0.17 or (sub._hov75 and 0.52 or 1) }, 0.16)
+    if sub._signaturePillRim then
+        Tween(sub._signaturePillRim,{Transparency=active and 0.53 or 1},0.16)
+    end
 end
 
 -- turns one sub-tab pill into an animated one (safe to call again: it only installs once per pill)
@@ -24039,6 +24047,11 @@ function Lib:_P75Sub(sub)
     local pill = sub and sub.Pill
     if not (pill and pill.Parent) or pill:GetAttribute("p75") then return end
     pill:SetAttribute("p75", true)
+    pill.Size=UDim2.fromOffset(0,H(32))
+    local pc=pill:FindFirstChildOfClass("UICorner")
+    if pc then pc.CornerRadius=UDim.new(0,9) else Corner(pill,9) end
+    if not pill:FindFirstChildOfClass("UIPadding") then Pad(pill,10,0,10,0) end
+    sub._signaturePillRim=Stroke(pill,"Accent",1,1)
     sub._hov75, sub._down75 = false, false
 
     local bar = sub.Under
@@ -28934,10 +28947,10 @@ do
     Island.__index = Island
     local MOTION_TIME = 0.53
     local COVER = 0.23
-    local ISLAND_WIDTH = 214
-    local ISLAND_HEIGHT = 44
-    local EXPANDED_WIDTH = 310
-    local EXPANDED_HEIGHT = 116
+    local ISLAND_WIDTH = 242
+    local ISLAND_HEIGHT = 48
+    local EXPANDED_WIDTH = 336
+    local EXPANDED_HEIGHT = 128
     local ISLAND_COLOR = Color3.fromRGB(8, 11, 20)
     local LOGO_NAVY = Color3.fromRGB(3, 19, 55)
     local LOGO_BLUE = Color3.fromRGB(53, 66, 244)
@@ -29014,8 +29027,8 @@ do
                 frame.Rotation = angle
                 frame.BackgroundTransparency = 1-power*brightness
             end
-            Place(pair.Glow,6.0,0.22)
-            Place(pair.Core,2.1,0.98)
+            Place(pair.Glow,8.0,0.31)
+            Place(pair.Core,2.3,0.98)
         end
     end
 
@@ -29075,6 +29088,34 @@ do
         return self
     end
 
+    -- Same IconButton-shaped interface as before; only the visual shell changes.
+    function Lib:_SignatureWindowControl(parent,glyph,fallback,size,tooltip,color)
+        local button=New("TextButton",{Name=glyph,Text="",Size=UDim2.fromOffset(size,Lib.Touch and 42 or size),
+            ZIndex=3,Parent=parent})
+        local fill=New("Frame",{Size=UDim2.fromOffset(23,23),AnchorPoint=Vector2.new(0.5,0.5),
+            Position=UDim2.fromScale(0.5,0.5),BackgroundColor3=color,ZIndex=4,Parent=button})
+        New("UICorner",{CornerRadius=UDim.new(1,0),Parent=fill})
+        New("UIStroke",{Thickness=1,Transparency=0.66,Color=Color3.fromRGB(207,221,255),Parent=fill})
+        New("UIGradient",{Rotation=90,Color=ColorSequence.new(Color3.new(1,1,1),Color3.fromRGB(194,211,255)),Parent=fill})
+        local icon=Lib.Icon(glyph,13,"Text",{AnchorPoint=Vector2.new(0.5,0.5),Position=UDim2.fromScale(0.5,0.5),ZIndex=5,Parent=button},fallback)
+        local hover,down=false,false
+        local current
+        local function Paint()
+            if not fill.Parent then return end
+            if current then current:Cancel() end
+            local d=down and 20 or (hover and 25 or 23)
+            local c=down and color:Lerp(Color3.new(0,0,0),0.15) or (hover and color:Lerp(WHITE,0.19) or color)
+            current=Motion(fill,{Size=UDim2.fromOffset(d,d),BackgroundColor3=c},0.15)
+        end
+        button.MouseEnter:Connect(function() hover=true Paint() end)
+        button.MouseLeave:Connect(function() hover,down=false,false Paint() end)
+        button.InputBegan:Connect(function(input) if IsPress(input) then down=true Paint() end end)
+        button.InputEnded:Connect(function(input) if IsPress(input) then down=false Paint() end end)
+        button.Activated:Connect(function() down=false Paint() end)
+        if tooltip then Lib:AddTooltip(button,tooltip) end
+        return {Button=button,Fill=fill,Icon=icon,Rest="Text"}
+    end
+
     -- The visible circle is deliberately smaller than the 26px touch/click area.
     -- Keep the existing IconButton-shaped API so integrations can access Button/Icon/Fill.
     function Lib:_IslandMinButton(parent, hitSize, tooltip)
@@ -29083,7 +29124,7 @@ do
             ZIndex = 3, Parent = parent
         })
         local fill = New("Frame", {
-            Name = "WindowControl", Size = UDim2.fromOffset(15, 15),
+            Name = "WindowControl", Size = UDim2.fromOffset(23, 23),
             Position = UDim2.fromScale(0.5, 0.5), AnchorPoint = Vector2.new(0.5, 0.5),
             BackgroundColor3 = Color3.fromRGB(255, 193, 64), ZIndex = 4, Parent = button
         })
@@ -29093,7 +29134,7 @@ do
         })
         local mark = New("Frame", {
             AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-            Size = UDim2.fromOffset(7, 2), BackgroundColor3 = Color3.fromRGB(99, 65, 10),
+            Size = UDim2.fromOffset(9, 2), BackgroundColor3 = Color3.fromRGB(99, 65, 10),
             ZIndex = 6, Parent = icon
         })
         Corner(mark, 1)
@@ -29103,7 +29144,7 @@ do
             if current then current:Cancel() end
             local color = pressed and Color3.fromRGB(232, 164, 32)
                 or (hover and Color3.fromRGB(255, 209, 106) or Color3.fromRGB(255, 193, 64))
-            local diameter = pressed and 13 or (hover and 16 or 15)
+            local diameter = pressed and 20 or (hover and 25 or 23)
             current = Motion(fill, { BackgroundColor3 = color, Size = UDim2.fromOffset(diameter, diameter) }, 0.13)
         end
         button.MouseEnter:Connect(function() hover = true Paint() end)
@@ -29182,55 +29223,57 @@ do
     end
 
     local function HeaderLogo(win)
-        local title, subtitle, search = win.TitleLabel, win.SubLabel, win.SearchBox and win.SearchBox.Parent
+        local title,subtitle,search=win.TitleLabel,win.SubLabel,win.SearchBox and win.SearchBox.Parent
         if not (title and subtitle and search) then return nil end
-        local header = title.Parent
-        local tile, image = Logo(header, 28, UDim2.new(0, 13, 0.5, 0), Vector2.new(0, 0.5))
-        -- Keep the existing cfg.Icon in the sidebar; the brand artwork is separate.
-        local brand = win.Logo and win.Logo.Parent
-        local originalIconPosition = win.Logo and win.Logo.Position
-        local originalBrandPosition = win.BrandLabel and win.BrandLabel.Position
-        local originalBrandSize = win.BrandLabel and win.BrandLabel.Size
+        local header=title.Parent
+        local brand=win.Brand or (win.Logo and win.Logo.Parent) or header
+        local size=win.Compact and 36 or 42
+        local tile,image=Logo(brand,size,UDim2.new(0,win.Compact and (win.SW-size)/2 or 14,0.5,0),Vector2.new(0,0.5))
+        New("UIStroke",{Name="BrandRim",Thickness=1,Transparency=0.34,Color=Color3.fromRGB(211,224,255),Parent=tile})
+        if win.Logo then win.Logo.Visible=false end
+        if win.BrandLabel then
+            win.BrandLabel.TextSize=18
+            win.BrandLabel.Position=UDim2.fromOffset(64,0)
+            win.BrandLabel.Size=UDim2.new(1,-72,1,0)
+            win.BrandLabel.TextTruncate=Enum.TextTruncate.AtEnd
+            win.BrandSubLabel=New("TextLabel",{Name="BrandSubtitle",Text=win.Cfg.Subtitle or "",TextSize=11,
+                TextXAlignment=LEFT,TextTruncate=Enum.TextTruncate.AtEnd,Theme={TextColor3="Dim"},Parent=brand})
+        end
         local function Layout()
             if not header.Parent then return end
-            local w = math.max(1, win.Main.Size.X.Offset - win.SW - 1)
-            local controlSpace = -search.Position.X.Offset
-            local narrow = brand and w < controlSpace + 84 + 49 + 55
-            local titleLeft = 49
-            if narrow then
-                -- On narrow full-sidebar/mobile layouts, keep both the custom icon
-                -- and the supplied mark in the brand area instead of shrinking search.
-                tile.Parent = brand
-                tile.Size = UDim2.fromOffset(20, 20)
-                tile.Position = UDim2.new(0, win.Compact and 39 or 43, 0.5, 0)
-                win.Logo.Position = UDim2.new(0, win.Compact and 14 or 18, 0.5, 0)
-                if win.BrandLabel then
-                    win.BrandLabel.Position = UDim2.fromOffset(59, 0)
-                    win.BrandLabel.Size = UDim2.new(1, -65, 1, 0)
-                end
-                titleLeft = 14
-            else
-                tile.Parent = header
-                tile.Size = UDim2.fromOffset(28, 28)
-                tile.Position = UDim2.new(0, 13, 0.5, 0)
-                if win.Logo then win.Logo.Position = originalIconPosition end
-                if win.BrandLabel then
-                    win.BrandLabel.Position = originalBrandPosition
-                    win.BrandLabel.Size = originalBrandSize
-                end
+            local hh=win.HeaderHeight or 68
+            local width=math.max(1,win.Main.Size.X.Offset-win.SW-1)
+            local buttons=-search.Position.X.Offset
+            local available=math.max(40,width-buttons-24)
+            local searchWidth=math.min(340,math.max(65,width*0.43),available)
+            local titleW=math.max(0,width-buttons-searchWidth-32)
+            search.Size=UDim2.fromOffset(math.floor(searchWidth),H(34))
+            search.Position=UDim2.new(1,-buttons,0,hh/2)
+            title.TextSize=17
+            title.Visible=titleW>=44
+            subtitle.Visible=win.Compact and titleW>=76
+            title.Position=UDim2.fromOffset(15,subtitle.Visible and hh/2-17 or hh/2-11)
+            title.Size=UDim2.fromOffset(titleW,22)
+            subtitle.Position=UDim2.fromOffset(15,hh/2+5)
+            subtitle.Size=UDim2.fromOffset(titleW,15)
+            if win.BrandLabel then
+                local hasSub=tostring(win.Cfg.Subtitle or "")~=""
+                win.BrandLabel.Position=UDim2.fromOffset(64,hasSub and hh/2-19 or hh/2-12)
+                win.BrandLabel.Size=UDim2.new(1,-72,0,24)
+                win.BrandSubLabel.Position=UDim2.fromOffset(64,hh/2+5)
+                win.BrandSubLabel.Size=UDim2.new(1,-72,0,14)
+                win.BrandSubLabel.Visible=hasSub
+                win.BrandSubLabel.Text=win.Cfg.Subtitle or ""
             end
-            local available = math.max(76, w - controlSpace - titleLeft - 63)
-            local searchWidth = math.min(205, math.max(76, math.floor(w * 0.30)), available)
-            search.Size = UDim2.new(0, searchWidth, search.Size.Y.Scale, search.Size.Y.Offset)
-            local titleWidth = math.max(1, w - controlSpace - searchWidth - titleLeft - 8)
-            title.Position = UDim2.fromOffset(titleLeft, 7)
-            title.Size = UDim2.fromOffset(titleWidth, 18)
-            subtitle.Position = UDim2.fromOffset(titleLeft, 25)
-            subtitle.Size = UDim2.fromOffset(titleWidth, 13)
         end
         Layout()
         win.Main:GetPropertyChangedSignal("Size"):Connect(Layout)
-        win.HeaderLogo = tile
+        local lastOffset=search.Position.X.Offset
+        search:GetPropertyChangedSignal("Position"):Connect(function()
+            if lastOffset~=search.Position.X.Offset then lastOffset=search.Position.X.Offset Layout() end
+        end)
+        win._signatureHeaderLayout=Layout
+        win.HeaderLogo=tile
         return image
     end
 
@@ -29365,13 +29408,13 @@ do
         else
             root.Position = UDim2.fromOffset(pos.X, pos.Y)
         end
-        local radius = math.min(s1.Y / 2, Lerp(22, 25, expansion) * contentScale)
+        local radius = math.min(s1.Y / 2, Lerp(24, 28, expansion) * contentScale)
         self.Corner.CornerRadius = UDim.new(0, Lerp(r0, radius, mix))
         local islandColor = ISLAND_COLOR:Lerp(Color3.fromRGB(18, 21, 30), expansion)
         root.BackgroundColor3 = main.BackgroundColor3:Lerp(islandColor, mix)
         root.BackgroundTransparency = 1 - cover
-        self.Stroke.Color = Lib.Theme.Stroke:Lerp(Color3.fromRGB(50, 57, 76), mix)
-        self.Stroke.Transparency = 1 - cover * Lerp(0.76, 0.78, mix)
+        self.Stroke.Color = Lib.Theme.Accent:Lerp(Color3.fromRGB(140, 165, 239), mix)
+        self.Stroke.Transparency = 1 - cover * Lerp(0.80, 0.89, mix)
         local energy = allowed and self.Busy and 4 * mix * (1 - mix) or 0
         for i, ghost in ipairs(self.Trails) do
             ghost.Frame.Visible = energy > 0.025
@@ -29404,6 +29447,8 @@ do
         main.Visible = allowed and alpha < COVER
         root.Visible = allowed and alpha > 0
         if self.Orbit then self.Orbit:SetOpacity(cover) end
+        if self.HaloStroke then self.HaloStroke.Transparency=1-cover*0.28 end
+        if self.HaloCorner then self.HaloCorner.CornerRadius=self.Corner.CornerRadius end
         root.Selectable = allowed and not self.Busy and alpha >= 1
         -- No screen-wide input catcher: only the visible island/window occupies input.
         self:AnimateBars(allowed and not self.Busy and alpha >= 1)
@@ -29542,8 +29587,8 @@ do
         end
         self.Corner = New("UICorner", { CornerRadius = UDim.new(0, 31), Parent = self.Root })
         self.Stroke = New("UIStroke", {
-            ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1, Transparency = 1,
-            Color = Color3.fromRGB(50, 57, 76), Parent = self.Root
+            ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Thickness = 1.5, Transparency = 1,
+            Color = Color3.fromRGB(147, 174, 248), Parent = self.Root
         })
         New("UIGradient", { Name = "IslandGlass", Rotation = 115,
             Color = ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(194,211,255)),
@@ -29552,6 +29597,12 @@ do
             Color = ColorSequence.new(Color3.fromRGB(205,221,255),Color3.fromRGB(105,116,153)),
             Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0,0.12),
                 NumberSequenceKeypoint.new(0.55,0.64),NumberSequenceKeypoint.new(1,0.36)}), Parent=self.Stroke })
+        local halo=New("Frame",{Name="IslandHalo",Size=UDim2.new(1,-4,1,-4),Position=UDim2.fromOffset(2,2),
+            BackgroundTransparency=1,Active=false,Selectable=false,ZIndex=87,Parent=self.Root})
+        self.HaloCorner=New("UICorner",{CornerRadius=UDim.new(0,22),Parent=halo})
+        self.HaloStroke=New("UIStroke",{Thickness=3,ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
+            Transparency=1,Theme={Color="Accent"},Parent=halo})
+        New("UIGradient",{Rotation=20,Transparency=NumberSequence.new(0.02,0.65),Parent=self.HaloStroke})
         if win.Cfg.NeonOrbit ~= false then
             local success,orbit=pcall(Orbit.new,self.Root,3.2)
             if success then self.Orbit=orbit else warn("[Aether] Island rim: "..tostring(orbit)) end
@@ -29562,20 +29613,20 @@ do
             GroupTransparency = 1, Active = false, Visible = false, ZIndex = 2, Parent = self.Root
         })
         self.ContentScale = New("UIScale", { Scale = 1, Parent = self.Content })
-        local _, islandImage = Logo(self.Content, 27, UDim2.fromOffset(10, 22), Vector2.new(0, 0.5))
+        local _, islandImage = Logo(self.Content, 31, UDim2.fromOffset(11, 24), Vector2.new(0, 0.5))
         self.DisplayName = New("TextLabel", {
-            Name = "DisplayName", Text = "", Font = Lib.FontBold, TextSize = 12,
-            Size = UDim2.new(1, -94, 0, 15), Position = UDim2.fromOffset(45, 6),
+            Name = "DisplayName", Text = "", Font = Lib.FontBold, TextSize = 13,
+            Size = UDim2.new(1, -104, 0, 17), Position = UDim2.fromOffset(51, 7),
             TextXAlignment = LEFT, TextTruncate = Enum.TextTruncate.AtEnd,
             TextColor3 = Color3.fromRGB(242, 245, 252), Parent = self.Content
         })
         self.Username = New("TextLabel", {
-            Name = "Username", Text = "", TextSize = 10, Size = UDim2.new(1, -94, 0, 13),
-            Position = UDim2.fromOffset(45, 21), TextXAlignment = LEFT,
+            Name = "Username", Text = "", TextSize = 11, Size = UDim2.new(1, -104, 0, 14),
+            Position = UDim2.fromOffset(51, 24), TextXAlignment = LEFT,
             TextTruncate = Enum.TextTruncate.AtEnd, TextColor3 = Color3.fromRGB(187, 199, 225), Parent = self.Content
         })
         local meter = New("Frame", {
-            Name = "Equalizer", Size = UDim2.fromOffset(27, 24), Position = UDim2.new(1, -12, 0, 22),
+            Name = "Equalizer", Size = UDim2.fromOffset(27, 27), Position = UDim2.new(1, -14, 0, 24),
             AnchorPoint = Vector2.new(1, 0.5), BackgroundTransparency = 1, Parent = self.Content
         })
         for i = 1, 5 do
@@ -29588,7 +29639,7 @@ do
             self.Bars[i] = bar
         end
         self.Details = New("Frame", {
-            Name = "LiveStats", Position = UDim2.fromOffset(12, 43), Size = UDim2.new(1, -24, 0, 66),
+            Name = "LiveStats", Position = UDim2.fromOffset(13, 48), Size = UDim2.new(1, -26, 0, 72),
             BackgroundTransparency = 1, BorderSizePixel = 0, ClipsDescendants = true, Active = false, Visible = false,
             Parent = self.Content
         })
@@ -29601,7 +29652,7 @@ do
         })
         local function Metric(name, right)
             local card = New("Frame", {
-                Name = name .. "Metric", Size = UDim2.new(0.5, -4, 0, 34),
+                Name = name .. "Metric", Size = UDim2.new(0.5, -4, 0, 39),
                 Position = UDim2.new(right and 0.5 or 0, right and 4 or 0, 0, 28),
                 BackgroundColor3 = Color3.fromRGB(30, 38, 57), BackgroundTransparency = 0.12, Parent = self.Details
             })
@@ -29710,14 +29761,35 @@ do
         return island:Set(state, instant)
     end
 
+    local function AddGlassHalo(host,baseCorner)
+        local outline=New("Frame",{Name="SignatureHalo",Size=UDim2.fromScale(1,1),
+            BackgroundTransparency=1,ZIndex=88,Active=false,Selectable=false,Parent=host})
+        local corner=New("UICorner",{CornerRadius=baseCorner and baseCorner.CornerRadius or UDim.new(0,26),Parent=outline})
+        local soft=New("UIStroke",{Name="SoftBloom",Thickness=4,Transparency=0.76,
+            ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Theme={Color="Accent"},Parent=outline})
+        New("UIGradient",{Rotation=35,Color=ColorSequence.new(Color3.fromRGB(101,128,248),Color3.fromRGB(233,242,255)),
+            Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.1),NumberSequenceKeypoint.new(0.45,0.76),
+                NumberSequenceKeypoint.new(0.8,0.2),NumberSequenceKeypoint.new(1,0.05)}),Parent=soft})
+        if baseCorner then
+            local function Sync()
+                if not outline.Parent then return end
+                corner.CornerRadius=baseCorner.CornerRadius
+                outline.Visible=corner.CornerRadius.Offset~=0 or corner.CornerRadius.Scale~=0
+            end
+            baseCorner:GetPropertyChangedSignal("CornerRadius"):Connect(Sync)
+            Sync()
+        end
+        return outline
+    end
+
     local function DecorateWindow(win)
         if win._periwinklePro then return end
         win._periwinklePro = true
         local main = win.Main
         local mainCorner = main:FindFirstChildOfClass("UICorner")
-        if mainCorner and not win.Fullscreen then mainCorner.CornerRadius = UDim.new(0,20) end
+        if mainCorner and not win.Fullscreen then mainCorner.CornerRadius = UDim.new(0,26) end
         local sideCorner = win.Side and win.Side:FindFirstChildOfClass("UICorner")
-        if sideCorner and not win.Fullscreen then sideCorner.CornerRadius = UDim.new(0,20) end
+        if sideCorner and not win.Fullscreen then sideCorner.CornerRadius = UDim.new(0,26) end
         -- The material gradient affects the background only, not the text or controls.
         New("UIGradient", { Name = "GlassMaterial", Rotation = 105,
             Color = ColorSequence.new({
@@ -29727,29 +29799,52 @@ do
             }), Parent = main })
         local rim = main:FindFirstChildOfClass("UIStroke")
         if rim then
-            rim.Transparency = 0.12
-            New("UIGradient", { Name = "RimLight", Rotation = 90,
-                Color = ColorSequence.new(Color3.fromRGB(210, 229, 255), Color3.fromRGB(63, 105, 255)),
+            rim.Transparency = 0.08
+            rim.Thickness=1.5
+            Lib:Themed(rim,"Color","Accent")
+            New("UIGradient", { Name = "RimLight", Rotation = 35,
+                Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(175, 190, 222)),
                 Transparency = NumberSequence.new({
-                    NumberSequenceKeypoint.new(0, 0.06), NumberSequenceKeypoint.new(0.5, 0.28), NumberSequenceKeypoint.new(1, 0.58)
+                    NumberSequenceKeypoint.new(0, 0.01), NumberSequenceKeypoint.new(0.42, 0.6), NumberSequenceKeypoint.new(0.75, 0.16), NumberSequenceKeypoint.new(1, 0.01)
                 }), Parent = rim })
         end
+        AddGlassHalo(main,mainCorner)
         local header = win.TitleLabel and win.TitleLabel.Parent
         if header then
             Lib:Themed(header, "BackgroundColor3", "Surface")
-            header.BackgroundTransparency = 0.28
-            New("UICorner", { CornerRadius = UDim.new(0, 11), Parent = header })
+            header.BackgroundTransparency = 0.22
+            New("UICorner", { CornerRadius = UDim.new(0, 15), Parent = header })
             New("UIGradient", { Name = "HeaderMaterial", Rotation = 90,
                 Transparency = NumberSequence.new(0.02, 0.43), Parent = header })
         end
         local topLine = main:FindFirstChild("AccentLine")
-        if topLine then topLine.BackgroundTransparency = 0.37 end
+        if topLine then topLine.BackgroundTransparency = 0.76 end
         local divider = main:FindFirstChild("HeaderLine")
-        if divider then divider.BackgroundTransparency = 0.55 end
+        if divider then divider.BackgroundTransparency = 0.38 end
+        if win.Brand then
+            Lib:Themed(win.Brand,"BackgroundColor3","Surface")
+            win.Brand.BackgroundTransparency=0.22
+            New("UICorner",{CornerRadius=UDim.new(0,15),Parent=win.Brand})
+            New("UIGradient",{Rotation=90,Transparency=NumberSequence.new(0.02,0.43),Parent=win.Brand})
+        end
+        if win.MeFill then
+            local me=win.MeFill.Parent
+            win.MeFill.BackgroundColor3=Lib.Theme.Field
+            -- A permanent profile card surface sits below, rather than replacing,
+            -- the existing hover/selected fill.
+            local base=New("Frame",{Name="ProfileGlass",Size=UDim2.fromScale(1,1),BackgroundTransparency=0.32,
+                Theme={BackgroundColor3="Field"},ZIndex=0,Active=false,Parent=me})
+            Corner(base,12) Stroke(base,"Stroke",1,0.40)
+        end
+        local search=win.SearchBox and win.SearchBox.Parent
+        if search then
+            New("UIGradient",{Rotation=90,Color=ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(218,229,255)),Parent=search})
+            win.SearchBox.TextSize=14
+        end
         local side = win.Side
         if side then
             New("UIGradient", { Name = "RailMaterial", Rotation = 90,
-                Color = ColorSequence.new(Color3.fromRGB(151, 188, 255), Color3.fromRGB(40, 70, 170)), Parent = side })
+                Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(230, 235, 248)), Parent = side })
         end
         if win.Cfg.NeonOrbit ~= false then
             local success,orbit=pcall(Orbit.new,main,6.2)
@@ -29761,19 +29856,19 @@ do
         local f = box and box.Frame
         if not f or f:FindFirstChild("SignatureCardGlass") then return end
         local corner = f:FindFirstChildOfClass("UICorner")
-        if corner then corner.CornerRadius = UDim.new(0,14) end
+        if corner then corner.CornerRadius = UDim.new(0,18) end
         local rim = f:FindFirstChildOfClass("UIStroke")
         if rim then
-            rim.Transparency = 0.39
+            rim.Transparency = 0.29
             New("UIGradient",{Name="SignatureCardRim",Rotation=110,
-                Color=ColorSequence.new(Color3.fromRGB(185,211,255),Color3.fromRGB(65,105,255)),
+                Color=ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(165,187,238)),
                 Transparency=NumberSequence.new(0.05,0.54),Parent=rim})
         end
         local gradient=f:FindFirstChildOfClass("UIGradient")
         if gradient then
             gradient.Name="SignatureCardGlass"
             gradient.Rotation=105
-            gradient.Color=ColorSequence.new(Color3.fromRGB(170,199,255),Color3.fromRGB(65,105,255))
+            gradient.Color=ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(222,232,254))
         else
             New("UIGradient",{Name="SignatureCardGlass",Rotation=105,
                 Color=ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(222,232,254)),Parent=f})
@@ -29786,8 +29881,8 @@ do
         if not self.Fullscreen and self._periwinklePro then
             local c=self.Main:FindFirstChildOfClass("UICorner")
             local sc=self.Side and self.Side:FindFirstChildOfClass("UICorner")
-            if c then c.CornerRadius=UDim.new(0,20) end
-            if sc then sc.CornerRadius=UDim.new(0,20) end
+            if c then c.CornerRadius=UDim.new(0,26) end
+            if sc then sc.CornerRadius=UDim.new(0,26) end
         end
         return result
     end
@@ -29995,7 +30090,7 @@ do
         end
         Round(self.Layer)
         self.Scrim=New("Frame",{Name="GlassScrim",Size=UDim2.fromScale(1,1),ZIndex=3,
-            BackgroundTransparency=0.55,Theme={BackgroundColor3="Bg"},Active=false,Selectable=false,Visible=false,Parent=self.Layer})
+            BackgroundTransparency=0.42,Theme={BackgroundColor3="Bg"},Active=false,Selectable=false,Visible=false,Parent=self.Layer})
         Round(self.Scrim)
         New("UIGradient",{Rotation=110,Transparency=NumberSequence.new({
             NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.48,0.12),
@@ -30173,52 +30268,193 @@ do
         return result
     end
 
+    -- Reference-inspired start page. Opt-in so no existing script's tab order,
+    -- first selection or config IDs are changed.
+    function Window:AddHomeDashboard()
+        if self._signatureDashboard and self._signatureDashboard.Scroll.Parent then
+            return self._signatureDashboard
+        end
+        for _,existing in ipairs(self.Tabs) do
+            if existing.Name=="Home" and not existing.Hidden then return existing end
+        end
+        local win=self
+        local tab=win:AddTab("Home","home")
+        win._signatureDashboard=tab
+        local canvas=New("Frame",{Name="SignatureDashboard",Size=UDim2.new(1,0,0,420),
+            BackgroundTransparency=1,Parent=tab.Stack})
+        local function Card(parent,name)
+            local f=New("Frame",{Name=name,Theme=name~="BrandHero" and {BackgroundColor3="Card"} or nil,
+                BackgroundColor3=name=="BrandHero" and WHITE or Lib.Theme.Card,BackgroundTransparency=0.15,
+                BorderSizePixel=0,Parent=parent})
+            Corner(f,17)
+            local rim=Stroke(f,"Stroke",1,0.27)
+            New("UIGradient",{Rotation=40,Transparency=NumberSequence.new(0.06,0.52),Parent=rim})
+            New("UIGradient",{Rotation=110,Color=ColorSequence.new(Color3.fromRGB(255,255,255),
+                Color3.fromRGB(206,221,255)),Parent=f})
+            return f
+        end
+        local function Text(parent,content,size,weight,key,pos,dimensions)
+            return New("TextLabel",{Text=content,TextSize=size,Font=weight or Lib.Font,
+                Theme={TextColor3=key or "Text"},TextXAlignment=LEFT,TextTruncate=Enum.TextTruncate.AtEnd,
+                Position=pos,Size=dimensions,Parent=parent})
+        end
+        local function Action(parent,label,icon,pos,dimensions,callback,primary)
+            local b=New("TextButton",{Name=label,Text="",Position=pos,Size=dimensions,
+                BackgroundTransparency=primary and 0.04 or 0.22,
+                BackgroundColor3=primary and Lib.Theme.Accent:Lerp(Color3.fromRGB(33,58,150),0.56) or Lib.Theme.Field,
+                AutoButtonColor=false,Parent=parent})
+            Corner(b,12)
+            local rim=Stroke(b,primary and "Accent" or "Stroke",1,primary and 0.23 or 0.6)
+            New("UIGradient",{Rotation=8,Color=ColorSequence.new(WHITE,Color3.fromRGB(173,201,255)),Parent=b})
+            Lib.Icon(icon,18,primary and "Text" or "Accent",{AnchorPoint=Vector2.new(0,0.5),
+                Position=UDim2.new(0,12,0.5,0),Parent=b})
+            local t=Text(b,label,13,Lib.FontBold,"Text",UDim2.fromOffset(37,0),UDim2.new(1,-43,1,0))
+            if primary then t.TextColor3=WHITE end
+            b.MouseEnter:Connect(function()
+                Tween(b,{BackgroundTransparency=0.03},0.15) Tween(rim,{Transparency=0.14},0.15)
+            end)
+            b.MouseLeave:Connect(function()
+                Tween(b,{BackgroundTransparency=primary and 0.04 or 0.22},0.15)
+                Tween(rim,{Transparency=primary and 0.23 or 0.6},0.15)
+            end)
+            b.Activated:Connect(function() if b.Parent then Safe(callback) end end)
+            return b
+        end
+        local function OpenAppearance()
+            if not win.ProfileTab then win:OpenProfile() else win:SelectTab(win.ProfileTab) end
+            local t=win.ProfileTab
+            if t then
+                for _,sub in ipairs(t.Subs) do
+                    if sub.Name=="Interface" or sub.Name=="Appearance" then t:SelectSub(sub) return end
+                end
+            end
+            if win._settingsTab and not win._settingsTab.Hidden then win:SelectTab(win._settingsTab) end
+        end
+        local left=New("Frame",{Name="Overview",BackgroundTransparency=1,Parent=canvas})
+        local hero=Card(left,"BrandHero")
+        hero.Size=UDim2.new(1,0,0,220)
+        hero.BackgroundColor3=WHITE
+        hero.BackgroundTransparency=0.13
+        local hg=hero:FindFirstChildOfClass("UIGradient")
+        hg.Rotation=14
+        hg.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,Color3.fromRGB(20,29,65)),
+            ColorSequenceKeypoint.new(0.48,Color3.fromRGB(36,56,122)),
+            ColorSequenceKeypoint.new(1,Color3.fromRGB(68,95,200))})
+        local title=Text(hero,win.Cfg.Title or Lib.Name,32,Lib.FontBold,"Text",UDim2.fromOffset(22,35),UDim2.new(1,-184,0,43))
+        title.TextColor3=WHITE
+        win._signatureDashboardTitle=title
+        local subtitle=Text(hero,win.Cfg.Subtitle~="" and win.Cfg.Subtitle or "Appearance & quick actions",14,Lib.Font,"SubText",
+            UDim2.fromOffset(22,83),UDim2.new(1,-184,0,42))
+        subtitle.TextWrapped=true
+        subtitle.TextYAlignment=Enum.TextYAlignment.Top
+        win._signatureDashboardSubtitle=subtitle
+        local art,artImage=Logo(hero,118,UDim2.new(1,-23,0.5,0),Vector2.new(1,0.5))
+        New("UIStroke",{Thickness=2,Color=Color3.fromRGB(221,235,255),Transparency=0.23,Parent=art})
+        ApplyLogo(win,{artImage})
+        local start=Action(hero,"Appearance","palette",UDim2.fromOffset(22,153),UDim2.fromOffset(170,42),OpenAppearance,true)
+        local quick=Card(left,"QuickActions")
+        quick.Position=UDim2.fromOffset(0,234) quick.Size=UDim2.new(1,0,0,174)
+        Text(quick,"Quick actions",17,Lib.FontBold,"Text",UDim2.fromOffset(16,11),UDim2.new(1,-32,0,25))
+        local actions={
+            {"Settings","settings",OpenAppearance},
+            {"Minimize","minus",function() win:SetMinimized(true) end},
+            {"Fullscreen","maximize",function() win:ToggleFullscreen() end},
+            {"Hide window","eye-off",function() Lib:SetVisible(false) end}
+        }
+        for i,entry in ipairs(actions) do
+            local col,row=(i-1)%2,math.floor((i-1)/2)
+            local action=entry
+            Action(quick,action[1],action[2],UDim2.new(col*0.5,col==0 and 14 or 5,0,48+row*53),
+                UDim2.new(0.5,-19,0,44),action[3],false)
+        end
+        local look=Card(canvas,"AppearanceInspector")
+        Text(look,"Appearance",17,Lib.FontBold,"Text",UDim2.fromOffset(15,12),UDim2.new(1,-30,0,26))
+        Text(look,"Theme",12,Lib.FontBold,"SubText",UDim2.fromOffset(15,49),UDim2.new(1,-30,0,19))
+        local function SetThemeChoice(name)
+            local option=Lib.Options.__Theme
+            if option then option:SetValue(name) else Lib:SetTheme(name) end
+        end
+        Action(look,"Dark","moon",UDim2.fromOffset(15,78),UDim2.new(0.5,-20,0,40),function() SetThemeChoice("Dark") end,false)
+        Action(look,"Midnight","moon",UDim2.new(0.5,5,0,78),UDim2.new(0.5,-20,0,40),function() SetThemeChoice("Midnight") end,false)
+        Text(look,"Accent",12,Lib.FontBold,"SubText",UDim2.fromOffset(15,134),UDim2.new(1,-30,0,20))
+        local swatches={Color3.fromRGB(174,198,253),Color3.fromRGB(116,148,242),Color3.fromRGB(74,107,236)}
+        for i,color in ipairs(swatches) do
+            local chosen=color
+            local b=New("TextButton",{Text="",BackgroundColor3=chosen,
+                AnchorPoint=Vector2.new(0,0),Position=UDim2.new((i-1)/3,15-(i-1)*9,0,163),
+                Size=UDim2.new(1/3,-16,0,36),Parent=look})
+            Corner(b,10) Stroke(b,"Text",1,0.58)
+            Lib:AddTooltip(b,"Select accent")
+            b.Activated:Connect(function()
+                local option=Lib.Options.AccentColor
+                if option then option:SetValue(chosen) else Lib:SetAccent(chosen) end
+            end)
+        end
+        local glassLabel=Text(look,"Transparency: "..math.floor(Lib.GlassT*100+0.5).."%",12,Lib.FontBold,"SubText",
+            UDim2.fromOffset(15,216),UDim2.new(1,-30,0,22))
+        win._signatureGlassLabel=glassLabel
+        local function Adjust(delta)
+            local v=Clamp(math.floor(Lib.GlassT*100+0.5)+delta,0,60)
+            local option=Lib.Options.WinOpacity
+            if option then option:SetValue(v) else win:SetTransparency(v/100) end
+            glassLabel.Text="Transparency: "..math.floor(Lib.GlassT*100+0.5).."%"
+        end
+        Action(look,"Less","minus",UDim2.fromOffset(15,248),UDim2.new(0.5,-20,0,40),function() Adjust(-5) end,false)
+        Action(look,"More","plus",UDim2.new(0.5,5,0,248),UDim2.new(0.5,-20,0,40),function() Adjust(5) end,false)
+        Action(look,"All appearance settings","settings",UDim2.fromOffset(15,314),UDim2.new(1,-30,0,43),OpenAppearance,true)
+        local function Layout()
+            if not canvas.Parent then return end
+            local width=canvas.AbsoluteSize.X/math.max(Lib.Scale,0.01)
+            if width<1 then return end
+            local narrow=width<700
+            local inspector=Clamp(width*0.32,230,290)
+            left.Position=UDim2.new()
+            left.Size=UDim2.new(1,narrow and 0 or -(inspector+12),0,408)
+            look.Position=narrow and UDim2.fromOffset(0,420) or UDim2.new(1,-inspector,0,0)
+            look.Size=narrow and UDim2.new(1,0,0,372) or UDim2.fromOffset(inspector,408)
+            local height=narrow and 792 or 408
+            if canvas.Size.Y.Offset~=height then canvas.Size=UDim2.new(1,0,0,height) end
+            local heroW=narrow and width or width-inspector-12
+            local artSize=heroW>=360 and 118 or 72
+            art.Size=UDim2.fromOffset(artSize,artSize)
+            art.Position=UDim2.new(1,-19,0.5,0)
+            local room=math.max(60,heroW-artSize-54)
+            title.TextSize=heroW>=360 and 32 or 23
+            title.Size=UDim2.fromOffset(room,43)
+            subtitle.Size=UDim2.fromOffset(room,44)
+            start.Size=UDim2.fromOffset(math.min(170,room),42)
+        end
+        canvas:GetPropertyChangedSignal("AbsoluteSize"):Connect(Layout)
+        task.defer(Layout)
+        return tab
+    end
+
+    local PrevSignatureGlass=Lib.SetGlass
+    function Lib:SetGlass(t)
+        local result=PrevSignatureGlass(self,t)
+        local w=self.MainWindow
+        if w and w._signatureGlassLabel and w._signatureGlassLabel.Parent then
+            w._signatureGlassLabel.Text="Transparency: "..math.floor(self.GlassT*100+0.5).."%"
+        end
+        return result
+    end
+
     local PrevCreateWindow = Lib.CreateWindow
     function Lib:CreateWindow(cfg)
         local win = PrevCreateWindow(self, cfg)
-        -- Recreate the supplied Aether three-slab mark using native UI objects.
-        -- The mark is vector-like, scales cleanly, and does not require an external asset.
-        pcall(function()
-            local logo = win.Logo
-            if logo and logo.Parent then
-                logo.Image = ""
-                logo:ClearAllChildren()
-                local slabs = {
-                    { Position = UDim2.new(0.12, 0, 0.12, 0), Size = UDim2.new(0.78, 0, 0.23, 0), Color = Color3.fromRGB(5, 19, 48) },
-                    { Position = UDim2.new(0.03, 0, 0.40, 0), Size = UDim2.new(0.78, 0, 0.23, 0), Color = Color3.fromRGB(49, 76, 255) },
-                    { Position = UDim2.new(0.03, 0, 0.69, 0), Size = UDim2.new(0.53, 0, 0.23, 0), Color = Color3.fromRGB(5, 19, 48) },
-                }
-                for _, slab in ipairs(slabs) do
-                    local part = Instance.new("Frame")
-                    part.BorderSizePixel = 0
-                    part.BackgroundColor3 = slab.Color
-                    part.Position, part.Size = slab.Position, slab.Size
-                    part.Rotation = -12
-                    part.Parent = logo
-                end
-            end
-        end)
         if not Controllers[win] then Island.new(win) end
         local decorated,decorationError=pcall(DecorateWindow,win)
         if not decorated then warn("[Aether] Window material: "..tostring(decorationError)) end
-        pcall(function()
-            local rim = win.Main and win.Main:FindFirstChildOfClass("UIStroke")
-            if rim then
-                rim.Color = Color3.fromRGB(126, 169, 255)
-                rim.Transparency = 0.08
-                rim.Thickness = 1.35
-            end
-            if win.Side then
-                local sideRim = win.Side:FindFirstChildOfClass("UIStroke")
-                if sideRim then sideRim.Color = Color3.fromRGB(92, 137, 255) end
-            end
-        end)
         if not win._frameSequence then
             local loaded,backgroundError=pcall(FrameSequence.new,win)
             if not loaded then
                 self.BackgroundStatus={State="Failed",Loaded=0,Total=25,Detail=tostring(backgroundError)}
                 warn("[Aether] Animated background: "..tostring(backgroundError))
             end
+        end
+        if win.Cfg.HomeDashboard==true then
+            local ok,err=pcall(win.AddHomeDashboard,win)
+            if not ok then warn("[Aether] Optional home dashboard: "..tostring(err)) end
         end
         return win
     end
@@ -30247,10 +30483,12 @@ do
     local function PaintActiveRail(lib)
         local win = lib.MainWindow
         if win then
+            local rim=win.Main and win.Main:FindFirstChildOfClass("UIStroke")
+            if rim and win._periwinklePro then rim.Color=lib.Theme.Accent end
             for _, tab in ipairs(win.Tabs or {}) do
                 if tab.Rail then
                     tab.Rail:Style(tab == win.ActiveTab)
-                    if tab == win.ActiveTab then Tint(tab.Rail.Icon, lib.Theme.Accent, 0.12) end
+                    if tab == win.ActiveTab then Tint(tab.Rail.Icon, WHITE, 0.12) end
                 end
             end
         end
@@ -30280,7 +30518,7 @@ do
         return PrevUnload(self)
     end
 end
--- ==================== end Periwinkle / Dynamic Island ====================
+-- ==================== end 2 Periwinkle / Dynamic Island ====================
 
 
 return Lib
